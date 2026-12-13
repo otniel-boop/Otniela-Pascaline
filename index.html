@@ -1,1 +1,72 @@
-`// navigator.serviceWorker.register
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otniela - Espaço de Recomeço</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f9e8e8;color:#333;text-align:center}
+header{background:#7a2e3a;color:white;padding:25px 15px}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0 0;opacity:.9}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:15px}
+.menu a{background:white;padding:12px 18px;border-radius:20px;text-decoration:none;color:#7a2e3a;font-weight:bold;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.card{background:white;margin:15px;border-radius:15px;padding:20px;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card h2{color:#7a2e3a;margin-top:0}
+button{background:#7a2e3a;color:white;border:none;padding:12px 20px;border-radius:20px;font-size:16px;width:100%}
+input,textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+footer{padding:20px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Otniela</h1>
+<p>Espaço de Recomeço</p>
+<p>O teu espaço para cuidar de ti, organizar objetivos e acompanhar a tua evolução.</p>
+</header>
+
+<div class="menu">
+<a href="#inicio">Início</a>
+<a href="#diario">Diário</a>
+<a href="#progresso">Progresso</a>
+<a href="#financas">Finanças</a>
+<a href="#perfil">Perfil</a>
+</div>
+
+<div class="card" id="inicio">
+<h2>🌸 Bem-vinda, Otniela</h2>
+<p>Hoje é um novo dia. Tu és guerreira, nobre e capaz. Um passo de cada vez.</p>
+<p><b>Como estás hoje?</b></p>
+<button onclick="alert('Muito bem! Hoje vais vencer!')">Estou bem 💪</button>
+</div>
+
+<div class="card" id="diario">
+<h2>📖 Meu Diário</h2>
+<p>Escreve o que sentes hoje:</p>
+<textarea rows="4" placeholder="Hoje eu sinto..."></textarea>
+<button onclick="alert('Diário guardado!')">Guardar Diário</button>
+</div>
+
+<div class="card" id="progresso">
+<h2>📈 Meu Progresso</h2>
+<p>Objetivo da semana: Ser mais forte e mais calma.</p>
+<p>Progresso: 60%</p>
+<button onclick="alert('Parabéns! Mais um passo!')">+ Um passo hoje</button>
+</div>
+
+<div class="card" id="financas">
+<h2>💰 Minhas Finanças</h2>
+<p>Quanto queres guardar hoje?</p>
+<input type="number" placeholder="Ex: 5000 Kz">
+<button onclick="alert('Guardado!')">Guardar</button>
+</div>
+
+<div class="card" id="perfil">
+<h2>👑 Meu Perfil</h2>
+<p><b>Nome:</b> Otniela Pascaline Miguel</p>
+<p><b>Missão:</b> Mulher, Livro e Liberdade</p>
+</div>
+
+<footer>Feito com amor por Otniela Pascaline • Talatona, Luanda</footer>
+</body>
+</html>
