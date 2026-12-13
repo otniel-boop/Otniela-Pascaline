@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7e8ed">
+  <meta name="description" content="OTNIELA — fé, conhecimento, organização e independência financeira.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./assets/css/app.css">
+  <title>OTNIELA — crescer com propósito</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="OTNIELA início">OTNIELA<span>●</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="mainNav" class="nav">
+      <a href="#inicio" data-view="inicio">Início</a>
+      <a href="#financas" data-view="financas">Finanças</a>
+      <a href="#fe" data-view="fe">Bíblia</a>
+      <a href="#estudos" data-view="estudos">Estudos</a>
+      <a href="#jogos" data-view="jogos">Jogos</a>
+      <a href="#lojas" data-view="lojas">Lojas</a>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="welcome-panel" id="inicio">
+      <div>
+        <p class="eyebrow">FÉ · CONHECIMENTO · INDEPENDÊNCIA</p>
+        <h1>Um espaço para crescer com propósito.</h1>
+        <p class="lead">Organiza a tua vida, fortalece a tua fé, aprende a cuidar do teu dinheiro e transforma os teus projectos em realidade.</p>
+        <div class="welcome-actions">
+          <button class="button button-primary" data-go="financas">Organizar as minhas finanças</button>
+          <button class="button button-light" data-go="estudos">Explorar formações</button>
+        </div>
+      </div>
+      <aside class="verse-card">
+        <span class="verse-mark">“</span>
+        <p>Entrega ao Senhor as tuas obras, e os teus planos serão estabelecidos.</p>
+        <small>Provérbios 16:3 · referência bíblica</small>
+      </aside>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">O TEU ESPAÇO</p><h2>O que desejas desenvolver hoje?</h2></div>
+      <span class="plan-chip">Versão inicial · Demonstração</span>
+    </section>
+
+    <section class="module-grid" aria-label="Módulos da OTNIELA">
+      <button class="module-card" data-go="pessoal"><span class="module-icon">🌷</span><strong>Vida pessoal</strong><small>Agenda, hábitos e objectivos</small></button>
+      <button class="module-card" data-go="financas"><span class="module-icon">💰</span><strong>Finanças</strong><small>Orçamento, despesas e poupança</small></button>
+      <button class="module-card" data-go="fe"><span class="module-icon">📖</span><strong>Bíblia</strong><small>Leitura e estudo da Palavra</small></button>
+      <button class="module-card" data-go="estudos"><span class="module-icon">🎓</span><strong>Estudos</strong><small>Formações e aprendizagem</small></button>
+      <button class="module-card" data-go="jogos"><span class="module-icon">🎮</span><strong>Jogos financeiros</strong><small>Aprender a decidir com dinheiro</small></button>
+      <button class="module-card" data-go="lojas"><span class="module-icon">🛍️</span><strong>Lojas</strong><small>Loja OTNIELA e marketplace</small></button>
+      <button class="module-card" data-go="assistente"><span class="module-icon">✨</span><strong>OTNIELA IA</strong><small>Assistente inteligente</small></button>
+      <button class="module-card" data-go="documentos"><span class="module-icon">📁</span><strong>Documentos</strong><small>O teu arquivo pessoal</small></button>
+    </section>
+
+    <section class="content-view hidden" id="contentView" aria-live="polite">
+      <button class="back-link" id="backHome">← Voltar ao painel</button>
+      <p class="eyebrow" id="viewEyebrow">ÁREA OTNIELA</p>
+      <h2 id="viewTitle">Área</h2>
+      <p id="viewIntro"></p>
+      <div class="feature-list" id="viewFeatures"></div>
+      <p class="notice" id="viewNotice"></p>
+    </section>
+
+    <section class="admin-note">
+      <div><strong>Área de administração</strong><p>O painel administrativo será activado com autenticação segura numa próxima etapa.</p></div>
+      <span class="lock-icon">🔒</span>
+    </section>
+  </main>
+
+  <footer><strong>OTNIELA</strong><span>Construir conhecimento. Cultivar propósito. Criar independência.</span><small>© 2026 OTNIELA · Protótipo de interface</small></footer>
+  <script src="./assets/js/app.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
