@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8d5265">
+<title>OTNIELA — Plataforma de Desenvolvimento Feminino</title>
+<style>
+:root{--wine:#704055;--rose:#c97985;--blush:#f6e4e3;--cream:#fffaf7;--gold:#b88945;--ink:#453b40;--muted:#8d7e84;--line:#eadbd7;--green:#79936e;--shadow:0 12px 30px #5b3a4514}
+*{box-sizing:border-box}body{margin:0;background:#efe1df;font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.app{max-width:1180px;margin:auto;min-height:100vh;background:var(--cream)}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#fffdfbf2;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.brand{font-size:24px;color:var(--wine);font-weight:bold}.brand small{display:block;font:10px Arial;letter-spacing:2px;color:var(--gold);margin-top:2px}
+.user-mini{display:flex;align-items:center;gap:10px}.mini-photo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--rose);background:var(--blush);display:grid;place-items:center;color:var(--wine);font-weight:bold}
+main{padding:24px 24px 105px}.screen{display:none}.screen.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{padding:28px;border-radius:26px;background:linear-gradient(135deg,#f3d9d8,#fff5ed);border:1px solid #ead0cc;display:flex;gap:22px;align-items:center;box-shadow:var(--shadow)}
+.avatar{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d6949e,#805064);color:white;font-size:42px;font-weight:bold;border:5px solid white;object-fit:cover}
+h1{font-size:34px;color:var(--wine);margin:0 0 8px}h2{font-size:28px;color:var(--wine);margin:5px 0 18px}h3{color:var(--wine);margin:0 0 8px}.muted{font:14px Arial;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card,.form{background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;margin-top:16px;box-shadow:var(--shadow)}
+.card button,.soft{border:0;border-radius:11px;padding:11px 13px;background:#f2dfdf;color:var(--wine);font-weight:bold}.primary{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(90deg,#c98567,#d39b51);color:white;font-weight:bold;width:100%;margin-top:12px}
+.bar{height:9px;background:#eee1de;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:99px}
+.metric{display:flex;justify-content:space-between;font:13px Arial;margin:12px 0 6px}
+label{display:block;font:12px Arial;color:var(--wine);font-weight:bold;margin:13px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fffaf8;color:var(--ink);outline:none}textarea{min-height:130px;resize:vertical}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.tabs button{border:0;border-radius:20px;padding:9px 14px;background:#f2e4e1;color:var(--wine)}.tabs button.active{background:var(--wine);color:white}
+.list{display:grid;gap:10px;margin-top:14px}.item{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fffaf8}.item small{font:11px Arial;color:var(--muted)}
+.profile-head{display:flex;gap:20px;align-items:center}.profile-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.profile-actions button{border:0;border-radius:10px;padding:10px 12px;background:#f2dfdf;color:var(--wine);font-weight:bold}
+.check{display:flex;align-items:center;gap:9px;margin:11px 0;font:14px Arial}.check input{width:auto}
+.toast{position:fixed;right:18px;bottom:92px;background:var(--wine);color:white;padding:13px 17px;border-radius:12px;font:13px Arial;display:none;z-index:50}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(1180px,100%);background:#fffdfbf5;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 7px;z-index:30;backdrop-filter:blur(12px)}
+.nav button{border:0;background:none;color:var(--muted);font:11px Arial;padding:6px}.nav button strong{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--wine);font-weight:bold}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#f1dcda,#fff8f3)}.authbox{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow);text-align:center}.authbox .avatar{margin:0 auto 14px;width:90px;height:90px;font-size:34px}
+@media(max-width:750px){main{padding:17px 13px 100px}.grid,.grid2{grid-template-columns:1fr 1fr}.hero{padding:20px}.avatar{width:82px;height:82px;font-size:32px}h1{font-size:28px}}
+@media(max-width:480px){.grid,.grid2{grid-template-columns:1fr}.brand{font-size:20px}.user-mini span{display:none}}
+
+.ai-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.ai-hero{background:linear-gradient(135deg,#fff8f6,#f4e4e9);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ai-title{display:flex;align-items:center;gap:12px}
+.ai-orb{width:48px;height:48px;border-radius:15px;background:#f0dce3;color:var(--wine);display:grid;place-items:center;font-size:25px}
+.ai-chat{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:280px;max-height:440px;overflow:auto;padding:14px}
+.ai-msg{max-width:88%;padding:11px 13px;border-radius:14px;margin:9px 0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-msg.bot{background:#f7e9ed;color:var(--ink);border-top-left-radius:4px}
+.ai-msg.me{background:#704055;color:white;margin-left:auto;border-top-right-radius:4px}
+.ai-compose{display:flex;gap:8px;align-items:end}
+.ai-compose textarea{flex:1;min-height:48px;max-height:120px;resize:vertical}
+.ai-iconbtn{min-width:46px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--wine);font-size:19px}
+.ai-memory{border:1px dashed var(--gold);background:#fffaf1;padding:12px;border-radius:12px}
+.ai-status{font:12px Arial,sans-serif;color:var(--muted)}
+.ai-small{font:12px Arial,sans-serif;color:var(--muted);line-height:1.5}
+@media(max-width:600px){.ai-compose{gap:6px}.ai-msg{max-width:94%}}
+
+
+/* Módulos integrados OTNIELA */
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.module-tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;min-height:125px}
+.module-tile p{font:13px Arial;color:var(--muted);line-height:1.45}
+.module-tile button{border:0;border-radius:10px;padding:9px 12px;background:#f2dfdf;color:var(--wine);font-weight:bold}
+.row-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.data-table{width:100%;border-collapse:collapse;font:13px Arial;margin-top:12px}
+.data-table th,.data-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+.data-table th{color:var(--wine)}
+.pill{display:inline-block;border-radius:20px;background:#f3e5e3;color:var(--wine);padding:5px 9px;font:11px Arial}
+.notice{background:#fff8ed;border:1px solid #ead9b8;border-radius:13px;padding:12px;font:13px Arial;line-height:1.5;color:#6b5638}
+.module-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.module-item button{white-space:nowrap}
+@media(max-width:750px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.module-grid,.row-fields{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<div id="auth" class="auth">
+  <div class="authbox">
+    <div class="avatar">O</div>
+    <h1 style="font-size:30px">Otniela</h1>
+    <p class="muted">Um espaço para recomeçar, organizar a vida e crescer.</p>
+    <div id="loginForm">
+      <label>Nome</label><input id="loginName" placeholder="Como podemos chamar-te?">
+      <label>E-mail</label><input id="loginEmail" type="email" placeholder="exemplo@email.com">
+      <button class="primary" onclick="enterApp()">Entrar / Criar conta</button>
+      <p class="muted" style="margin-top:12px">Versão de demonstração: os dados ficam guardados apenas neste dispositivo. Não existe ainda conta online nem sincronização.</p>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+<header>
+  <div class="brand">Otniela <small>ESPAÇO DE RECOMEÇO</small></div>
+  <div class="user-mini"><span id="headerName"></span><img id="headerPhoto" class="mini-photo" alt=""></div>
+</header>
+
+<main>
+<section id="home" class="screen active">
+  <div class="hero"><img id="homePhoto" class="avatar" alt=""><div><h1 id="hello">Olá! ♡</h1><p class="muted">A tua plataforma para desenvolvimento pessoal, fé, educação, finanças e empreendedorismo feminino.</p><div class="card" style="margin-top:12px"><b>Meu progresso</b><span id="overall" style="float:right">72%</span><div class="bar" style="margin-top:9px"><span id="overallBar" style="width:72%"></span></div></div></div></div>
+  <div class="grid">
+    <div class="card"><h3>✨ OTNIELA IA</h3><p class="muted">A tua assistente pessoal: conversa, aprende e organiza contigo.</p><button class="primary" onclick="go('ai')">Conversar com a IA</button></div>
+        <div class="card"><h3>📖 Diário</h3><p class="muted">Pensamentos, emoções, fotos e memórias.</p><button onclick="go('diary')">Abrir diário</button></div>
+    <div class="card"><h3>🌱 Recomeço</h3><p class="muted">Intenções, hábitos e desafios pessoais.</p><button onclick="go('restart')">Meu recomeço</button></div>
+    <div class="card"><h3>🚪 Ciclos</h3><p class="muted">Refletir, encerrar e seguir em frente.</p><button onclick="go('cycles')">Meus ciclos</button></div>
+    <div class="card"><h3>🧮 Desenvolvimento</h3><p class="muted">Avalia e acompanha as áreas da tua vida.</p><button onclick="go('development')">Ver progresso</button></div>
+    <div class="card"><h3>💰 Finanças</h3><p class="muted">Orçamento, despesas, metas e poupança.</p><button onclick="go('finance')">Minhas finanças</button></div>
+    <div class="card"><h3>💡 Negócios</h3><p class="muted">Transforma ideias em projetos.</p><button onclick="go('business')">Minhas ideias</button></div>
+    <div class="card"><h3>🌸 Meu Ciclo</h3><p class="muted">Regista a menstruação e acompanha previsões do ciclo.</p><button onclick="go('menstrual')">Abrir calendário</button></div>
+  </div>
+  <div class="card"><h2>🌷 Todos os espaços OTNIELA</h2><p class="muted">Uma plataforma para organizar a vida pessoal, estudar, gerir dinheiro e desenvolver negócios.</p>
+    <div class="module-grid">
+      <div class="module-tile"><h3>📅 Agenda e tarefas</h3><p>Compromissos, tarefas e calendário.</p><button onclick="go('planner')">Abrir agenda</button></div>
+      <div class="module-tile"><h3>🌱 Hábitos e metas</h3><p>Rotinas e objectivos acompanhados.</p><button onclick="go('habits')">Acompanhar</button></div>
+      <div class="module-tile"><h3>📖 Bíblia</h3><p>Leitura, planos, oração e notas.</p><button onclick="go('bible')">Abrir Bíblia</button></div>
+      <div class="module-tile"><h3>🎓 Formação</h3><p>Aprendizagem e oportunidades.</p><button onclick="go('learning')">Estudar</button></div>
+      <div class="module-tile"><h3>🎮 Jogos financeiros</h3><p>Aprender a decidir com dinheiro.</p><button onclick="go('games')">Jogar</button></div>
+      <div class="module-tile"><h3>🛍️ Lojas</h3><p>Loja OTNIELA e marketplace feminino.</p><button onclick="go('market')">Explorar</button></div>
+      <div class="module-tile"><h3>📂 Documentos</h3><p>Organizar documentos e ficheiros.</p><button onclick="go('documents')">Abrir ficheiros</button></div>
+      <div class="module-tile"><h3>🛡️ Administração</h3><p>Área de gestão demonstrativa.</p><button onclick="go('admin')">Área de gestão</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="diary" class="screen"><h2>Meu Diário</h2>
+  <div class="tabs"><button class="active">Todos</button><button onclick="alert('No produto final: filtros por humor e etiquetas.')">Humor</button><button onclick="alert('No produto final: pesquisa no diário.')">Pesquisar</button></div>
+  <div class="form"><label>Como estás hoje?</label><select id="mood"><option>Em paz</option><option>Feliz</option><option>Esperançosa</option><option>Grata</option><option>Confusa</option><option>Triste</option><option>Cansada</option>
+  </select><label>O que queres guardar?</label><textarea id="entry" placeholder="Escreve aqui..."></textarea><label>Fotografia</label><input id="entryPhoto" type="file" accept="image/*"><button class="primary" onclick="saveDiary()">Guardar no diário</button></div>
+  <div id="diaryList" class="list"></div>
+</section>
+
+<section id="restart" class="screen"><h2>Meu Recomeço</h2><div class="form"><p class="muted">Escolhe as intenções desta fase.</p>
+<div class="check"><input type="checkbox" value="Cuidar de mim"> Cuidar de mim</div><div class="check"><input type="checkbox" value="Fortalecer minha fé"> Fortalecer minha fé</div><div class="check"><input type="checkbox" value="Crescer financeiramente"> Crescer financeiramente</div><div class="check"><input type="checkbox" value="Criar hábitos melhores"> Criar hábitos melhores</div><div class="check"><input type="checkbox" value="Realizar meus sonhos"> Realizar meus sonhos</div>
+<label>Minha intenção principal</label><textarea id="mainIntention" placeholder="O que queres mudar nesta fase?"></textarea><button class="primary" onclick="saveRestart()">Guardar o meu recomeço</button><div id="restartResult" class="item hidden"></div></div></section>
+
+<section id="cycles" class="screen"><h2>Encerrar Ciclos</h2><div class="form"><p class="muted">Um ciclo pode ser encerrado com consciência, sem apagar aquilo que aprendeste.</p><label>O que estás pronta para deixar?</label><textarea id="release" placeholder="Escreve livremente..."></textarea><label>O que aprendeste?</label><textarea id="lesson" placeholder="O que levas contigo?"></textarea><button class="primary" onclick="saveCycle()">Encerrar ciclo</button></div><div id="cycleList" class="list"></div></section>
+
+<section id="development" class="screen">
+  <h2>Meu Desenvolvimento Pessoal</h2>
+  <div class="form">
+    <p class="muted">Avalia cada área de 0 a 100 e acompanha a tua evolução com calma, sem te comparares com outras pessoas.</p>
+    <div id="sliders"></div>
+    <button class="primary" onclick="calcDev()">Atualizar meu progresso</button>
+  </div>
+
+  <div class="card">
+    <h3>🌷 Conselhos para cuidar de ti</h3>
+    <p class="muted">Pequenas orientações para o teu bem-estar, equilíbrio e crescimento. Escolhe uma área para receber conselhos práticos.</p>
+    <div class="tabs" id="adviceTabs">
+      <button class="active" onclick="showAdvice('pessoal',this)">Cuidados pessoais</button>
+      <button onclick="showAdvice('emocional',this)">Emocional</button>
+      <button onclick="showAdvice('economico',this)">Económico</button>
+      <button onclick="showAdvice('social',this)">Social</button>
+      <button onclick="showAdvice('intelectual',this)">Intelectual</button>
+      <button onclick="showAdvice('espiritual',this)">Espiritual</button>
+      <button onclick="showAdvice('profissional',this)">Profissional</button>
+    </div>
+    <div id="adviceContent" class="list" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>✨ Um compromisso contigo</h3>
+    <p class="muted">Escolhe uma pequena atitude que desejas praticar hoje. O crescimento também acontece através de passos simples e consistentes.</p>
+    <label>O meu compromisso de hoje</label>
+    <textarea id="dailyCommitment" placeholder="Ex.: Vou reservar 20 minutos para estudar ou descansar sem culpa."></textarea>
+    <button class="primary" onclick="saveCommitment()">Guardar compromisso</button>
+    <div id="commitmentList" class="list"></div>
+  </div>
+</section>
+
+<section id="finance" class="screen"><h2>Minhas Finanças</h2><div class="grid2">
+<div class="form"><h3>Resumo mensal</h3><label>Receitas (Kz)</label><input id="income" type="number" value="250000"><label>Despesas (Kz)</label><input id="expense" type="number" value="125000"><label>Meta de poupança (Kz)</label><input id="goal" type="number" value="100000"><button class="primary" onclick="calcFinance()">Calcular</button><div id="financeResult" class="item" style="margin-top:12px"></div></div>
+<div class="card"><h3>📊 Educação financeira</h3><p class="muted">No produto final, esta área terá aulas, desafios, metas, categorias de despesas e gráficos mensais.</p><h3 style="margin-top:20px">🎮 Jogo financeiro</h3><p class="muted">Situações reais para aprender a tomar decisões com dinheiro.</p><button onclick="alert('Exemplo: recebeste Kz 50.000. Escolhe entre poupar, investir ou gastar.')">Começar desafio</button></div></div>
+<div class="card"><h3>➕ Registar movimento financeiro</h3><div class="row-fields"><div><label>Tipo</label><select id="txType"><option>Receita</option><option>Despesa</option></select></div><div><label>Categoria</label><select id="txCategory"><option>Alimentação</option><option>Transporte</option><option>Habitação</option><option>Educação</option><option>Saúde</option><option>Negócio</option><option>Salário</option><option>Outra</option></select></div></div><label>Descrição</label><input id="txDescription" placeholder="Ex.: compra de material"><label>Valor (Kz)</label><input id="txAmount" type="number" min="0"><button class="primary" onclick="addTransaction()">Guardar movimento</button><div id="transactionList" class="list"></div></div>
+<div class="grid2"><div class="card"><h3>🎯 Poupanças</h3><label>Nome da meta</label><input id="savingName" placeholder="Ex.: Fundo de emergência"><label>Valor pretendido (Kz)</label><input id="savingTarget" type="number"><label>Valor já poupado (Kz)</label><input id="savingCurrent" type="number"><button class="primary" onclick="saveSaving()">Guardar meta</button><div id="savingList" class="list"></div></div><div class="card"><h3>🤝 Controlo de dívidas</h3><label>Descrição da dívida</label><input id="debtName" placeholder="A quem / motivo"><label>Valor em dívida (Kz)</label><input id="debtAmount" type="number"><label>Valor já pago (Kz)</label><input id="debtPaid" type="number"><button class="primary" onclick="saveDebt()">Registar dívida</button><div id="debtList" class="list"></div></div></div>
+<div class="card"><h3>📊 Relatório financeiro pessoal</h3><div id="financeReport" class="item">Regista movimentos para veres o teu resumo.</div></div>
+</section>
+
+<section id="business" class="screen"><h2>Minhas Ideias de Negócio</h2><div class="form"><label>Nome da ideia</label><input id="bizName" placeholder="Ex.: OPM Delights"><label>Descrição</label><textarea id="bizDesc" placeholder="Produto, cliente, problema que resolve..."></textarea><div class="grid2"><div><label>Investimento estimado (Kz)</label><input id="bizInvestment" type="number"></div><div><label>Estado</label><select id="bizState"><option>Ideia</option><option>Em preparação</option><option>Em execução</option><option>Concluído</option></select></div></div><button class="primary" onclick="saveBusiness()">Guardar projeto</button></div><div id="businessList" class="list"></div></section>
+
+
+<section id="menstrual" class="screen">
+  <h2>🌸 Meu Ciclo Menstrual</h2>
+  <p class="muted">Regista as tuas datas para acompanhar o ciclo e consultar previsões estimadas.</p>
+  <div class="grid2">
+    <div class="form">
+      <h3>Novo registo menstrual</h3>
+      <label>Data de início da menstruação</label>
+      <input id="periodStart" type="date">
+      <label>Data do fim da menstruação</label>
+      <input id="periodEnd" type="date">
+      <label>Duração habitual do ciclo (dias)</label>
+      <input id="cycleLength" type="number" min="15" max="60" value="28">
+      <p class="muted">Conta-se o ciclo do primeiro dia de uma menstruação ao primeiro dia da seguinte. Se já tiveres vários registos, a Otniela usa os intervalos entre eles para calcular uma média.</p>
+      <button class="primary" onclick="savePeriod()">Guardar registo</button>
+    </div>
+    <div class="card">
+      <h3>Resumo do ciclo</h3>
+      <div id="cycleSummary" class="item"><p class="muted">Guarda o teu primeiro registo para veres as previsões.</p></div>
+      <p class="muted" style="margin-top:12px">As previsões são aproximadas e podem variar de mês para mês.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Calendário e sintomas</h3>
+    <label>Como te sentes?</label>
+    <select id="periodSymptom">
+      <option value="">Escolhe um sintoma (opcional)</option>
+      <option>Cólicas</option><option>Dores de cabeça</option><option>Alterações de humor</option>
+      <option>Sensibilidade mamária</option><option>Cansaço</option><option>Inchaço</option><option>Sem sintomas</option><option>Outro</option>
+    </select>
+    <label>Notas (opcional)</label>
+    <textarea id="periodNotes" placeholder="Descreve como te sentes ou outras observações..."></textarea>
+    <button class="primary" onclick="savePeriodNote()">Guardar nota</button>
+    <div id="periodHistory" class="list"></div>
+  </div>
+  <div class="card">
+    <h3>Sobre as previsões</h3>
+    <p class="muted">A janela fértil é apenas uma estimativa baseada na duração média do ciclo. Não confirma a ovulação e não deve ser usada como método para evitar uma gravidez. Se os ciclos forem irregulares, as previsões podem ser menos fiáveis.</p>
+  </div>
+</section>
+
+
+<section id="ai" class="screen">
+  <div class="ai-wrap">
+    <div class="ai-hero">
+      <div class="ai-title"><div class="ai-orb">✦</div><div><h2 style="margin:0">OTNIELA IA</h2><p class="muted" style="margin:4px 0 0">A tua assistente pessoal inteligente</p></div></div>
+      <p>Olá! Estou aqui para conversar contigo, ajudar a organizar ideias, aprender e transformar objectivos em passos possíveis.</p>
+      <div class="ai-status" id="aiStatus">Modo de demonstração · ligação à IA ainda não configurada</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">A nossa conversa</h3>
+        <div style="display:flex;gap:7px"><button onclick="clearAIChat()">Limpar conversa</button><button onclick="speakLastAI()">🔊 Ouvir resposta</button></div>
+      </div>
+      <div id="aiChat" class="ai-chat" aria-live="polite" style="margin-top:12px">
+        <div class="ai-msg bot">Olá! ♡ Sou a OTNIELA IA. Podes falar comigo por texto ou usar o microfone. O que gostarias de conversar hoje?</div>
+      </div>
+      <div class="ai-compose" style="margin-top:12px">
+        <textarea id="aiInput" placeholder="Escreve a tua mensagem..." aria-label="Mensagem para a Otniela IA"></textarea>
+        <button class="ai-iconbtn" id="aiMic" title="Falar por voz" onclick="toggleAIListening()">🎙️</button>
+        <button class="ai-iconbtn" title="Enviar mensagem" onclick="sendAIMessage()">➤</button>
+      </div>
+      <p class="ai-small">A voz utiliza as funcionalidades disponíveis no navegador. O reconhecimento de fala pode depender da ligação à Internet e do suporte do dispositivo.</p>
+    </div>
+    <div class="card">
+      <h3>🧠 Memória pessoal</h3>
+      <p class="muted">Quando uma informação parecer útil para conversas futuras, a assistente poderá perguntar se desejas guardá-la. Nada é guardado sem a tua autorização.</p>
+      <div id="aiMemoryPrompt" class="ai-memory hidden"></div>
+      <div id="aiMemoryList" class="list"></div>
+      <button onclick="showAIMemories()">Actualizar memórias guardadas</button>
+    </div>
+    <div class="card">
+      <h3>⚙️ Ligação da inteligência artificial</h3>
+      <p class="muted">A conversa inteligente real precisa de um servidor seguro. O endereço abaixo é opcional e só deve ser configurado quando o backend estiver preparado.</p>
+      <label>Endereço do servidor (endpoint)</label>
+      <input id="aiEndpoint" type="url" placeholder="Ex.: https://teu-servidor.com/api/ai/chat">
+      <button onclick="saveAIEndpoint()">Guardar configuração neste dispositivo</button>
+      <p class="ai-small">Não coloques chaves secretas ou palavras-passe neste campo. A chave do fornecedor de IA deve ficar protegida no servidor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="screen"><h2>Meu Perfil</h2><div class="card"><div class="profile-head"><img id="profilePhoto" class="avatar" alt=""><div><h3 id="profileName"></h3><p id="profileEmail" class="muted"></p><div class="profile-actions"><button onclick="editProfile()">✎ Editar perfil</button><button onclick="changePhoto()">📷 Alterar foto</button><button onclick="logout()">Sair</button></div></div></div><input id="profilePhotoInput" class="hidden" type="file" accept="image/*" onchange="readProfilePhoto(this)"></div>
+<div class="grid2"><div class="card"><h3>🔐 Privacidade</h3><p class="muted">No produto final: conta protegida, sincronização e controlos de privacidade.</p></div><div class="card"><h3>⚙️ Definições</h3><p class="muted">Notificações, tema, idioma, palavra-passe e preferências.</p></div></div></section>
+
+<section id="planner" class="screen"><h2>📅 Agenda, calendário e tarefas</h2><div class="form"><h3>Novo compromisso ou tarefa</h3><label>Título</label><input id="taskTitle" placeholder="Ex.: estudar Excel financeiro"><div class="row-fields"><div><label>Data</label><input id="taskDate" type="date"></div><div><label>Tipo</label><select id="taskKind"><option>Tarefa</option><option>Compromisso</option><option>Estudo</option><option>Projecto</option></select></div></div><label>Detalhes</label><textarea id="taskDetails" placeholder="O que precisas de fazer?"></textarea><button class="primary" onclick="addTask()">Adicionar à agenda</button></div><div class="card"><h3>Minha agenda</h3><div id="taskList" class="list"></div></div></section>
+
+<section id="habits" class="screen"><h2>🌱 Hábitos e objectivos</h2><div class="grid2"><div class="form"><h3>Novo hábito</h3><label>Hábito que quero construir</label><input id="habitName" placeholder="Ex.: ler 10 páginas"><button class="primary" onclick="addHabit()">Criar hábito</button><div id="habitList" class="list"></div></div><div class="form"><h3>Nova meta</h3><label>O que quero alcançar</label><input id="goalName" placeholder="Ex.: concluir curso de Power BI"><label>Prazo</label><input id="goalDate" type="date"><button class="primary" onclick="addGoal()">Guardar meta</button><div id="goalList" class="list"></div></div></div></section>
+
+<section id="bible" class="screen"><h2>📖 Espaço Bíblico</h2><div class="notice">A área está preparada para receber o texto integral de uma tradução bíblica de domínio público ou licenciada. Esta versão não inclui ainda o texto integral nem substitui a consulta de uma Bíblia.</div><div class="form"><label>Livro</label><select id="bibleBook"><option>Génesis</option><option>Salmos</option><option>Provérbios</option><option>Isaías</option><option>Mateus</option><option>Marcos</option><option>Lucas</option><option>João</option><option>Romanos</option><option>1 Coríntios</option><option>Filipenses</option><option>Apocalipse</option></select><label>Capítulo</label><input id="bibleChapter" type="number" min="1" value="1"><button class="primary" onclick="saveBibleReading()">Guardar leitura</button><div id="bibleReadingList" class="list"></div></div><div class="grid2"><div class="card"><h3>🕊️ Diário de oração</h3><textarea id="prayerText" placeholder="Escreve a tua oração ou reflexão..."></textarea><button class="primary" onclick="savePrayer()">Guardar oração</button><div id="prayerList" class="list"></div></div><div class="card"><h3>⭐ Versículo / reflexão do dia</h3><p>“A sabedoria também se constrói com paciência, fé e boas escolhas.”</p><p class="muted">Reflexão original da OTNIELA, não é uma citação bíblica.</p><label>Minha reflexão</label><textarea id="bibleNote" placeholder="O que levo desta leitura?"></textarea><button class="primary" onclick="saveBibleNote()">Guardar reflexão</button><div id="bibleNoteList" class="list"></div></div></div></section>
+
+<section id="learning" class="screen"><h2>🎓 Formação e oportunidades</h2><p class="muted">Organiza o teu percurso de aprendizagem. As opções abaixo são áreas sugeridas, não cursos ou bolsas confirmados.</p><div class="module-grid"><div class="module-tile"><h3>Contabilidade e Finanças</h3><p>Contabilidade, fiscalidade, IFRS e análise financeira.</p><button onclick="addLearning('Contabilidade e Finanças')">Adicionar ao meu plano</button></div><div class="module-tile"><h3>Dados e tecnologia</h3><p>Excel avançado, VBA, Power BI e análise de dados.</p><button onclick="addLearning('Dados e tecnologia')">Adicionar ao meu plano</button></div><div class="module-tile"><h3>Empreendedorismo</h3><p>Gestão, marketing, vendas e modelagem de negócio.</p><button onclick="addLearning('Empreendedorismo')">Adicionar ao meu plano</button></div><div class="module-tile"><h3>Línguas</h3><p>Inglês, francês e outras línguas.</p><button onclick="addLearning('Línguas')">Adicionar ao meu plano</button></div><div class="module-tile"><h3>Comunicação</h3><p>Oratória, escrita e comunicação profissional.</p><button onclick="addLearning('Comunicação')">Adicionar ao meu plano</button></div><div class="module-tile"><h3>Oportunidades</h3><p>Área para futuras bolsas, estágios e formações verificadas.</p><button onclick="showToast('As oportunidades verificadas serão ligadas numa próxima fase.')">Consultar</button></div></div><div class="card"><h3>Meu plano de formação</h3><div id="learningList" class="list"></div></div></section>
+
+<section id="games" class="screen"><h2>🎮 Jogos de educação financeira</h2><div class="card"><h3>Desafio: recebeste 50.000 Kz</h3><p class="muted">Escolhe uma decisão para treinar o teu planeamento. É uma simulação educativa, não investimento real.</p><div class="tabs"><button onclick="playFinanceGame('Poupar 20.000 Kz e organizar o restante')">Poupar</button><button onclick="playFinanceGame('Pagar necessidades primeiro e reservar uma parte')">Planear despesas</button><button onclick="playFinanceGame('Gastar tudo sem orçamento')">Gastar tudo</button></div><div id="gameResult" class="item">Escolhe uma opção para receber uma explicação.</div></div><div class="card"><h3>Desafio: pequeno negócio</h3><p class="muted">Antes de vender, calcula custos, preço, quantidade e lucro. Regista uma ideia na área Negócios para desenvolveres o teu plano.</p><button onclick="go('business')">Abrir os meus negócios</button></div></section>
+
+<section id="market" class="screen"><h2>🛍️ Lojas OTNIELA</h2><div class="notice">Marketplace demonstrativo. Ainda não há vendedores reais, pagamentos, encomendas nem entregas ligados. Não introduzas dados bancários nesta versão.</div><div class="grid2"><div class="card"><h3>Loja oficial OTNIELA</h3><p class="muted">Futura loja de materiais educativos, cadernos, ferramentas e produtos próprios.</p><span class="pill">Em preparação</span></div><div class="card"><h3>Marketplace feminino</h3><p class="muted">Espaço planeado para mulheres empreendedoras apresentarem os seus produtos e serviços.</p><span class="pill">Em preparação</span></div></div><div class="form"><h3>Manifestar interesse como vendedora</h3><label>Nome da marca / negócio</label><input id="sellerName" placeholder="Nome do negócio"><label>Produto ou serviço</label><input id="sellerProduct" placeholder="O que pretendes vender?"><button class="primary" onclick="saveSellerInterest()">Guardar interesse</button><div id="sellerList" class="list"></div></div></section>
+
+<section id="documents" class="screen"><h2>📂 Meus documentos</h2><p class="muted">Nesta versão podes guardar uma lista dos documentos que precisas organizar. O armazenamento seguro de ficheiros será ligado ao backend numa fase posterior.</p><div class="form"><label>Nome do documento</label><input id="docName" placeholder="Ex.: CV actualizado"><label>Categoria</label><select id="docCategory"><option>Pessoal</option><option>Académico</option><option>Profissional</option><option>Financeiro</option><option>Negócio</option></select><button class="primary" onclick="addDocument()">Adicionar à lista</button><div id="documentList" class="list"></div></div></section>
+
+<section id="admin" class="screen"><h2>🛡️ Administração OTNIELA</h2><div class="notice"><b>Área demonstrativa.</b> Esta página ainda não tem autenticação nem permissões reais. Não uses esta versão para gerir dados de outras utilizadoras. O controlo de administradoras, vendedoras e formadoras será feito no servidor, com segurança e registos de actividade.</div><div class="grid2"><div class="card"><h3>Utilizadoras</h3><p class="muted">Gestão de contas e apoio.</p><span class="pill">Backend por configurar</span></div><div class="card"><h3>Vendedoras e formadoras</h3><p class="muted">Verificação e moderação de perfis.</p><span class="pill">Backend por configurar</span></div><div class="card"><h3>Conteúdos</h3><p class="muted">Cursos, Bíblia, jogos e publicações.</p><span class="pill">Backend por configurar</span></div><div class="card"><h3>Planos e pagamentos</h3><p class="muted">Plano gratuito limitado e Premium planeado a 500 Kz/mês, sujeito à validação de custos e integração de pagamentos em Angola.</p><span class="pill">Não recebe pagamentos</span></div></div></section>
+</main>
+
+<nav class="nav">
+<button class="active" onclick="go('home',this)"><strong>⌂</strong>Início</button>
+<button onclick="go('diary',this)"><strong>▤</strong>Diário</button>
+<button onclick="go('development',this)"><strong>♡</strong>Progresso</button>
+<button onclick="go('finance',this)"><strong>₭</strong>Finanças</button>
+<button onclick="go('ai',this)"><strong>✦</strong>IA</button>
+<button onclick="go('profile',this)"><strong>♙</strong>Perfil</button>
+</nav>
+<div id="toast" class="toast"></div>
+</div>
+
+<script>
+const KEY='otniela_user_v1';
+const defaultUser={name:'Otniela',email:'',photo:'',diary:[],cycles:[],business:[],intentions:[],intention:'',progress:[80,90,70,60,65],periods:[],periodNotes:[],commitments:[],aiMessages:[],aiMemories:[],aiEndpoint:'',tasks:[],habits:[],goals:[],transactions:[],savings:[],debts:[],prayers:[],bibleNotes:[],bibleReadings:[],learning:[],sellerInterests:[],documents:[]};
+let user=JSON.parse(localStorage.getItem(KEY)||'null')||defaultUser;
+user.tasks=user.tasks||[];user.habits=user.habits||[];user.goals=user.goals||[];user.transactions=user.transactions||[];user.savings=user.savings||[];user.debts=user.debts||[];user.prayers=user.prayers||[];user.bibleNotes=user.bibleNotes||[];user.bibleReadings=user.bibleReadings||[];user.learning=user.learning||[];user.sellerInterests=user.sellerInterests||[];user.documents=user.documents||[];
+user.periods=user.periods||[];
+user.periodNotes=user.periodNotes||[];
+user.commitments=user.commitments||[];
+user.aiMessages=user.aiMessages||[]; user.aiMemories=user.aiMemories||[]; user.aiEndpoint=user.aiEndpoint||'';
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(user))}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showToast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function enterApp(){let n=$('loginName').value.trim()||'Utilizadora';let e=$('loginEmail').value.trim();user={...defaultUser,name:n,email:e,diary:[],cycles:[],business:[],intentions:[],intention:'',progress:[80,90,70,60,65],periods:[],periodNotes:[],commitments:[],aiMessages:[],aiMemories:[],aiEndpoint:'',tasks:[],habits:[],goals:[],transactions:[],savings:[],debts:[],prayers:[],bibleNotes:[],bibleReadings:[],learning:[],sellerInterests:[],documents:[]};persist();$('auth').classList.add('hidden');$('app').classList.remove('hidden');renderAll()}
+function renderAll(){$('headerName').textContent=user.name;$('profileName').textContent=user.name;$('profileEmail').textContent=user.email||'Conta local';setPhoto($('headerPhoto'),user.photo);setPhoto($('homePhoto'),user.photo);setPhoto($('profilePhoto'),user.photo);renderDiary();renderCycles();renderBusiness();renderSliders();renderMenstrual();renderCommitments();renderNewModules();showAdvice('pessoal',document.querySelector('#adviceTabs button'));updateProgress()}
+function setPhoto(el,src){if(src){el.src=src;el.style.background='white';el.textContent=''}else{el.removeAttribute('src');el.style.background='linear-gradient(145deg,#d6949e,#805064)';el.textContent=(user.name||'O').charAt(0).toUpperCase()}}
+function go(id,b){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');scrollTo(0,0)}
+function saveDiary(){let t=$('entry').value.trim();if(!t)return showToast('Escreve algo antes de guardar.');let file=$('entryPhoto').files[0];let done=photo=>{user.diary.unshift({m:$('mood').value,t,d:new Date().toLocaleString('pt-AO'),photo:photo||''});persist();$('entry').value='';$('entryPhoto').value='';renderDiary();showToast('Guardado no teu diário. ♡')};if(file){let r=new FileReader();r.onload=()=>done(r.result);r.readAsDataURL(file)}else done('')}
+function renderDiary(){$('diaryList').innerHTML=user.diary.map((x,i)=>`<div class="item"><b>${safe(x.m)}</b><small>${safe(x.d)}</small><p>${safe(x.t)}</p>${x.photo?`<img src="${x.photo}" style="max-width:180px;border-radius:12px">`:''}<br><button class="soft" onclick="deleteDiary(${i})">Apagar</button></div>`).join('')||'<p class="muted">Ainda não tens registos.</p>'}
+function deleteDiary(i){if(confirm('Apagar este registo?')){user.diary.splice(i,1);persist();renderDiary()}}
+function saveRestart(){user.intentions=[...document.querySelectorAll('#restart input:checked')].map(x=>x.value);user.intention=$('mainIntention').value.trim();persist();$('restartResult').classList.remove('hidden');$('restartResult').innerHTML='<b>As tuas intenções foram guardadas.</b><p>'+safe(user.intentions.join(' · '))+'</p><p>'+safe(user.intention)+'</p>';showToast('Recomeço guardado. 🌱')}
+function saveCycle(){let r=$('release').value.trim(),l=$('lesson').value.trim();if(!r)return showToast('Escreve o que queres deixar para trás.');user.cycles.unshift({r,l,d:new Date().toLocaleDateString('pt-AO')});persist();$('release').value='';$('lesson').value='';renderCycles();showToast('Ciclo encerrado com consciência. 🌷')}
+function renderCycles(){$('cycleList').innerHTML=user.cycles.map(x=>`<div class="item"><b>Ciclo encerrado — ${x.d}</b><p><b>Deixo:</b> ${safe(x.r)}</p><p><b>Aprendi:</b> ${safe(x.l)}</p></div>`).join('')||'<p class="muted">Ainda não encerraste nenhum ciclo.</p>'}
+const areas=['Emocional','Espiritual','Mental','Financeira','Relacionamentos'];
+function renderSliders(){$('sliders').innerHTML=areas.map((a,i)=>`<div class="metric"><span>${a}</span><b id="pv${i}">${user.progress[i]}%</b></div><input type="range" min="0" max="100" value="${user.progress[i]}" oninput="$('pv${i}').textContent=this.value+'%'">`).join('')}
+function calcDev(){user.progress=[...$('sliders').querySelectorAll('input')].map(x=>+x.value);persist();updateProgress();showToast('Progresso atualizado. ✨')}
+function updateProgress(){let n=Math.round(user.progress.reduce((a,b)=>a+b,0)/user.progress.length);$('overall').textContent=n+'%';$('overallBar').style.width=n+'%'}
+function calcFinance(){let r=+$('income').value||0,e=+$('expense').value||0,g=+$('goal').value||0,s=r-e,p=g?Math.max(0,Math.min(100,Math.round(s/g*100))):0;$('financeResult').innerHTML='<b>Saldo disponível: Kz '+s.toLocaleString('pt-AO')+'</b><p class="muted">Progresso da meta: '+p+'%</p><div class="bar"><span style="width:'+p+'%"></span></div>'}
+function saveBusiness(){let n=$('bizName').value.trim();if(!n)return showToast('Dá um nome à tua ideia.');user.business.unshift({n,d:$('bizDesc').value,inv:$('bizInvestment').value,state:$('bizState').value});persist();$('bizName').value='';$('bizDesc').value='';$('bizInvestment').value='';renderBusiness();showToast('Projeto guardado. 💡')}
+function renderBusiness(){$('businessList').innerHTML=user.business.map(x=>`<div class="item"><h3>${safe(x.n)}</h3><p>${safe(x.d||'Sem descrição.')}</p><small>Investimento: Kz ${Number(x.inv||0).toLocaleString('pt-AO')} · ${safe(x.state)}</small></div>`).join('')||'<p class="muted">As tuas ideias aparecerão aqui.</p>'}
+
+function dateFromISO(value){
+  if(!value)return null;
+  const p=value.split('-').map(Number);
+  if(p.length!==3||!p.every(Number.isFinite))return null;
+  return new Date(p[0],p[1]-1,p[2],12,0,0,0);
+}
+function isoLocal(date){
+  const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function addDays(date,days){const d=new Date(date);d.setDate(d.getDate()+days);return d}
+function fmtDate(date){return date.toLocaleDateString('pt-AO',{day:'2-digit',month:'long',year:'numeric'})}
+function dayDiff(a,b){return Math.round((b-a)/86400000)}
+function getCycleAverage(){
+  const starts=[...new Set(user.periods.map(p=>p.start))].sort();
+  const intervals=[];
+  for(let i=1;i<starts.length;i++){
+    const a=dateFromISO(starts[i-1]),b=dateFromISO(starts[i]);
+    const n=dayDiff(a,b);
+    if(n>=15&&n<=60)intervals.push(n);
+  }
+  if(intervals.length)return Math.round(intervals.reduce((a,b)=>a+b,0)/intervals.length);
+  const entered=Number($('cycleLength')?.value||28);
+  return Math.min(60,Math.max(15,entered||28));
+}
+function savePeriod(){
+  const start=$('periodStart').value,end=$('periodEnd').value,cycle=Number($('cycleLength').value||28);
+  const s=dateFromISO(start),e=dateFromISO(end),today=dateFromISO(isoLocal(new Date()));
+  if(!s||!e)return showToast('Preenche as datas de início e fim.');
+  if(e<s)return showToast('A data do fim não pode ser anterior ao início.');
+  if(s>today||e>today)return showToast('As datas não podem estar no futuro.');
+  if(!Number.isInteger(cycle)||cycle<15||cycle>60)return showToast('Indica um ciclo entre 15 e 60 dias.');
+  const existing=user.periods.findIndex(p=>p.start===start);
+  const record={start,end,cycleLength:cycle};
+  if(existing>=0)user.periods[existing]=record;else user.periods.push(record);
+  user.periods.sort((a,b)=>a.start.localeCompare(b.start));
+  persist();renderMenstrual();showToast('Registo menstrual guardado. 🌸');
+}
+function savePeriodNote(){
+  const symptom=$('periodSymptom').value,notes=$('periodNotes').value.trim();
+  if(!symptom&&!notes)return showToast('Escolhe um sintoma ou escreve uma nota.');
+  user.periodNotes.unshift({date:isoLocal(new Date()),symptom,notes});
+  persist();$('periodSymptom').value='';$('periodNotes').value='';renderMenstrual();
+  showToast('Nota guardada. ♡');
+}
+function deletePeriod(index){
+  if(confirm('Apagar este registo menstrual?')){
+    user.periods.splice(index,1);persist();renderMenstrual();
+  }
+}
+function renderMenstrual(){
+  if(!$('cycleSummary'))return;
+  const records=[...user.periods].sort((a,b)=>a.start.localeCompare(b.start));
+  const latest=records[records.length-1];
+  if(!latest){
+    $('cycleSummary').innerHTML='<p class="muted">Guarda o teu primeiro registo para veres as previsões.</p>';
+  }else{
+    const avg=getCycleAverage(),start=dateFromISO(latest.start);
+    const next=addDays(start,avg);
+    const ovulation=addDays(next,-14);
+    const fertileStart=addDays(ovulation,-5),fertileEnd=addDays(ovulation,1);
+    const periodEnd=dateFromISO(latest.end);
+    $('cycleSummary').innerHTML=
+      `<p><b>Última menstruação:</b><br>${fmtDate(start)} a ${fmtDate(periodEnd)}</p>`+
+      `<p><b>Duração média do ciclo:</b> ${avg} dias</p>`+
+      `<p><b>Próxima menstruação estimada:</b><br>${fmtDate(next)}</p>`+
+      `<p><b>Janela fértil estimada:</b><br>${fmtDate(fertileStart)} a ${fmtDate(fertileEnd)}</p>`+
+      `<p><b>Ovulação estimada:</b> ${fmtDate(ovulation)}</p>`+
+      `<p class="muted">Com ${records.length} registo(s), esta previsão ainda pode ser pouco precisa. A média melhora quando existem vários ciclos registados.</p>`;
+    if(!$('cycleLength').dataset.touched)$('cycleLength').value=avg;
+  }
+  const history=records.slice().reverse().map((p,i)=>{
+    const index=records.length-1-i;
+    return `<div class="item"><b>Menstruação — ${fmtDate(dateFromISO(p.start))}</b><p class="muted">Fim: ${fmtDate(dateFromISO(p.end))} · Ciclo informado: ${p.cycleLength} dias</p><button class="soft" onclick="deletePeriod(${index})">Apagar registo</button></div>`;
+  }).join('');
+  const notes=user.periodNotes.map(n=>`<div class="item"><b>${fmtDate(dateFromISO(n.date))} · ${safe(n.symptom||'Nota pessoal')}</b><p>${safe(n.notes||'')}</p></div>`).join('');
+  $('periodHistory').innerHTML=(history||'<p class="muted">Ainda não existem registos menstruais.</p>')+notes;
+}
+
+
+const adviceLibrary={
+  pessoal:[
+    ['Cuida da higiene e do conforto','Cria uma rotina simples de higiene, usa roupa confortável e escolhe produtos adequados à tua pele. Se um produto causar irritação, interrompe o uso.'],
+    ['Respeita o descanso','Procura manter horários de sono regulares. Descansar não é preguiça: ajuda o corpo e a mente a recuperar.'],
+    ['Alimenta-te com regularidade','Sempre que possível, combina alimentos variados e refeições regulares. Evita dietas extremas e mudanças bruscas sem orientação.'],
+    ['Conhece os sinais do teu corpo','Regista alterações persistentes, dores ou sintomas que te preocupem. Procura um profissional de saúde quando necessário.']
+  ],
+  emocional:[
+    ['Dá nome ao que sentes','Antes de reagires, tenta identificar a emoção: tristeza, medo, frustração, alegria ou ansiedade. Escrever pode ajudar a organizar os pensamentos.'],
+    ['Define limites saudáveis','Podes dizer “não” com respeito. Não precisas aceitar situações que te magoam para manter alguém por perto.'],
+    ['Não carregues tudo sozinha','Conversa com alguém de confiança. Se o sofrimento for intenso, persistente ou interferir na tua vida, procura apoio psicológico ou de saúde.'],
+    ['Fala contigo com gentileza','Troca a autocrítica constante por uma pergunta útil: “O que posso aprender e fazer de diferente da próxima vez?”']
+  ],
+  economico:[
+    ['Regista o teu dinheiro','Anota todas as receitas e despesas, mesmo as pequenas. Saber para onde o dinheiro vai é o primeiro passo para organizá-lo.'],
+    ['Separa necessidades e desejos','Antes de comprar, pergunta: preciso disto agora? Posso esperar? Existe uma alternativa mais económica?'],
+    ['Cria uma poupança possível','Define um valor realista, mesmo que seja pequeno. A regularidade é mais importante do que começar com uma quantia elevada.'],
+    ['Evita dívidas por impulso','Antes de pedir emprestado, calcula o custo total, os juros, o prazo e se a prestação cabe no teu orçamento.']
+  ],
+  social:[
+    ['Cultiva relações recíprocas','Procura relações com respeito, escuta, confiança e consideração dos dois lados.'],
+    ['Comunica com clareza','Explica o que pensas e sentes sem insultar. Escuta também a outra pessoa, mesmo quando discordas.'],
+    ['Escolhe bem o teu círculo','Aproxima-te de pessoas que respeitam os teus limites e incentivam o teu crescimento.'],
+    ['Aprende a resolver conflitos','Foca-te no problema e em soluções possíveis. Se houver ameaça, violência ou controlo, prioriza a tua segurança e procura ajuda.']
+  ],
+  intelectual:[
+    ['Lê um pouco todos os dias','Reserva alguns minutos para ler. Faz anotações e procura compreender as ideias principais.'],
+    ['Aprende com método','Divide um assunto grande em pequenas lições e pratica com exercícios ou exemplos reais.'],
+    ['Faz perguntas','Não tenhas vergonha de pedir explicações. Questionar e verificar fontes também faz parte de aprender.'],
+    ['Partilha o conhecimento','Explicar o que aprendeste a outra pessoa ajuda-te a consolidar a matéria.']
+  ],
+  espiritual:[
+    ['Reserva um momento de reflexão','Se a fé faz parte da tua vida, cria um momento para oração, leitura e reflexão, sem transformar isso numa obrigação pesada.'],
+    ['Une valores e atitudes','Procura praticar no quotidiano aquilo em que acreditas: honestidade, compaixão, responsabilidade e respeito.'],
+    ['Aceita o teu ritmo','Nem todos os dias terão a mesma disposição. Podes recomeçar com serenidade e procurar apoio na tua comunidade de fé.']
+  ],
+  profissional:[
+    ['Define uma meta concreta','Em vez de dizer apenas “quero crescer”, escolhe uma competência e um prazo para a desenvolver.'],
+    ['Constrói evidências do que sabes fazer','Guarda projectos, exercícios, certificados e exemplos de trabalho num portefólio organizado.'],
+    ['Aprende continuamente','Escolhe formações que estejam ligadas aos teus objectivos e pratica o que aprendes.'],
+    ['Cuida da tua reputação','Cumpre horários, comunica com profissionalismo, respeita confidencialidade e assume os teus erros.']
+  ]
+};
+function showAdvice(category,button){
+  document.querySelectorAll('#adviceTabs button').forEach(b=>b.classList.remove('active'));
+  if(button)button.classList.add('active');
+  const entries=adviceLibrary[category]||[];
+  $('adviceContent').innerHTML=entries.map((x,i)=>
+    `<div class="item"><b>${safe(x[0])}</b><p class="muted">${safe(x[1])}</p></div>`
+  ).join('');
+}
+function saveCommitment(){
+  const value=$('dailyCommitment').value.trim();
+  if(!value)return showToast('Escreve primeiro o teu compromisso.');
+  user.commitments.unshift({text:value,date:isoLocal(new Date())});
+  persist();$('dailyCommitment').value='';renderCommitments();showToast('Compromisso guardado. 🌱');
+}
+function renderCommitments(){
+  if(!$('commitmentList'))return;
+  $('commitmentList').innerHTML=user.commitments.map(c=>
+    `<div class="item"><b>${fmtDate(dateFromISO(c.date))}</b><p>${safe(c.text)}</p></div>`
+  ).join('')||'<p class="muted">Os teus compromissos guardados aparecerão aqui.</p>';
+}
+
+function editProfile(){let n=prompt('Nome do perfil:',user.name);if(n&&n.trim()){user.name=n.trim();persist();renderAll();showToast('Perfil atualizado.')}}
+function changePhoto(){$('profilePhotoInput').click()}
+function readProfilePhoto(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{user.photo=r.result;persist();renderAll();showToast('Foto de perfil atualizada. 📷')};r.readAsDataURL(f)}
+function logout(){if(confirm('Sair desta conta neste dispositivo?')){$('app').classList.add('hidden');$('auth').classList.remove('hidden')}}
+
+// OTNIELA IA — interface inicial, voz do navegador e memória mediante consentimento.
+let lastAIReply = '';
+let aiListening = false;
+function aiStore(){ user.aiMessages=user.aiMessages||[]; user.aiMemories=user.aiMemories||[]; }
+function renderAIChat(){
+  aiStore(); const box=$('aiChat'); if(!box)return;
+  const msgs=user.aiMessages.slice(-80);
+  box.innerHTML=msgs.map(m=>`<div class="ai-msg ${m.role==='user'?'me':'bot'}">${safe(m.text)}</div>`).join('') ||
+    '<div class="ai-msg bot">Olá! ♡ Sou a OTNIELA IA. Podes falar comigo por texto ou usar o microfone. O que gostarias de conversar hoje?</div>';
+  box.scrollTop=box.scrollHeight;
+  const last=[...msgs].reverse().find(m=>m.role==='assistant'); lastAIReply=last?last.text:'';
+}
+function appendAIMessage(role,text){
+  aiStore(); user.aiMessages.push({role,text:String(text),at:new Date().toISOString()});
+  user.aiMessages=user.aiMessages.slice(-100); persist(); renderAIChat();
+}
+function aiLocalReply(message){
+  const m=message.toLowerCase();
+  if(/ol[aá]|bom dia|boa tarde|boa noite|oi\b/.test(m)) return 'Olá! ♡ Que bom conversar contigo. Conta-me: como estás e no que gostarias de trabalhar hoje?';
+  if(/orçamento|despesa|poup|dinheiro|finan/.test(m)) return 'Podemos organizar isso passo a passo. Separa os teus rendimentos, despesas essenciais, despesas variáveis e objectivo de poupança. Se partilhares valores, posso ajudar-te a fazer os cálculos. Esta versão ainda está em modo de demonstração e não está ligada a um modelo de IA.';
+  if(/estud|aprender|matéria|prova|curso/.test(m)) return 'Vamos transformar o estudo em pequenas etapas. Escolhe um tema, define o que precisas compreender e pratica com exemplos. A conversa inteligente completa será activada quando o servidor de IA estiver ligado.';
+  if(/triste|ansios|medo|cansad|sofr/.test(m)) return 'Obrigada por partilhares isso comigo. Não precisas resolver tudo de uma vez. Se quiseres, conta-me o que está a pesar mais neste momento. Posso ajudar-te a organizar os pensamentos, mas não substituo o apoio de pessoas de confiança ou de um profissional.';
+  if(/negócio|negocio|empresa|empreend|vender/.test(m)) return 'Uma ideia de negócio pode começar por quatro perguntas: que produto ou serviço vais oferecer, quem será o cliente, quais são os custos e como vais definir o preço? Podemos construir um plano simples. A ligação à IA avançada ainda precisa de ser configurada.';
+  return 'Recebi a tua mensagem. Nesta primeira versão, a interface, o histórico local e as funções de voz estão preparados. Para responder a qualquer assunto com inteligência artificial real, precisamos de ligar o backend a um fornecedor de IA. Não quero fingir que essa ligação já existe. ❤️';
+}
+function detectMemoryCandidate(message){
+  const patterns=[/chamo-me\s+(.{2,60})/i,/o meu nome é\s+(.{2,60})/i,/prefiro\s+(.{3,80})/i,/estou a estudar\s+(.{3,80})/i,/o meu objectivo é\s+(.{3,100})/i,/o meu objetivo é\s+(.{3,100})/i];
+  for(const re of patterns){const match=message.match(re);if(match)return match[0].trim()}
+  return '';
+}
+function offerAIMemory(message){
+  const candidate=detectMemoryCandidate(message); if(!candidate)return;
+  aiStore(); if(user.aiMemories.some(x=>x.toLowerCase()===candidate.toLowerCase()))return;
+  const box=$('aiMemoryPrompt'); if(!box)return;
+  box.dataset.candidate=candidate; box.classList.remove('hidden');
+  box.innerHTML=`<b>Queres que eu guarde esta informação?</b><p>${safe(candidate)}</p><button class="primary" onclick="approveAIMemory()">Sim, guardar</button> <button onclick="dismissAIMemory()">Não guardar</button>`;
+}
+function approveAIMemory(){
+  const box=$('aiMemoryPrompt'),candidate=box?.dataset.candidate; if(!candidate)return;
+  aiStore();user.aiMemories.push(candidate);persist();box.classList.add('hidden');showToast('Memória guardada com a tua autorização.');showAIMemories();
+}
+function dismissAIMemory(){const box=$('aiMemoryPrompt');if(box){box.classList.add('hidden');box.innerHTML='';}}
+function showAIMemories(){
+  aiStore();const el=$('aiMemoryList');if(!el)return;
+  el.innerHTML=user.aiMemories.map((m,i)=>`<div class="item"><p>${safe(m)}</p><button onclick="deleteAIMemory(${i})">Apagar memória</button></div>`).join('')||'<p class="muted">Ainda não autorizaste nenhuma memória.</p>';
+}
+function deleteAIMemory(i){aiStore();user.aiMemories.splice(i,1);persist();showAIMemories();showToast('Memória apagada deste dispositivo.');}
+function clearAIChat(){if(!confirm('Queres apagar o histórico desta conversa neste dispositivo?'))return;user.aiMessages=[];persist();renderAIChat();}
+function saveAIEndpoint(){
+  const endpoint=$('aiEndpoint').value.trim();
+  if(endpoint && !(/^https:\/\//.test(endpoint)||/^http:\/\/localhost/.test(endpoint)))return showToast('Usa um endereço HTTPS (ou localhost durante o desenvolvimento).');
+  user.aiEndpoint=endpoint;persist();showToast('Configuração guardada neste dispositivo.');
+}
+async function sendAIMessage(){
+  const input=$('aiInput'),message=input.value.trim();if(!message)return;
+  input.value='';appendAIMessage('user',message);offerAIMemory(message);
+  const status=$('aiStatus');let reply='';
+  if(user.aiEndpoint){
+    status.textContent='A contactar o servidor de IA…';
+    try{
+      const response=await fetch(user.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:user.aiMessages.slice(-12),memories:user.aiMemories})});
+      if(!response.ok)throw new Error('Servidor respondeu '+response.status);
+      const data=await response.json();reply=data.reply||data.message||'O servidor não devolveu uma resposta reconhecível.';
+      status.textContent='Ligada ao servidor configurado.';
+    }catch(err){
+      reply='Não consegui contactar o servidor de IA. Verifica a ligação e a configuração do backend. A tua mensagem continua guardada neste dispositivo.';
+      status.textContent='Servidor indisponível · modo local.';
+    }
+  }else{
+    status.textContent='Modo de demonstração · sem ligação a um modelo de IA.';
+    reply=aiLocalReply(message);
+  }
+  appendAIMessage('assistant',reply);
+}
+function toggleAIListening(){
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(aiListening){window._otnielaRecognition?.stop();return;}
+  if(!SpeechRecognition){showToast('O teu navegador não suporta reconhecimento de voz. Experimenta o Chrome actualizado.');return;}
+  const recognition=new SpeechRecognition();window._otnielaRecognition=recognition;
+  recognition.lang='pt-PT';recognition.interimResults=false;recognition.maxAlternatives=1;
+  recognition.onstart=()=>{aiListening=true;$('aiMic').textContent='⏹';$('aiStatus').textContent='A ouvir…'};
+  recognition.onresult=e=>{$('aiInput').value=e.results[0][0].transcript;};
+  recognition.onerror=()=>showToast('Não foi possível reconhecer a voz. Verifica a permissão do microfone.');
+  recognition.onend=()=>{aiListening=false;$('aiMic').textContent='🎙️';$('aiStatus').textContent='Reconhecimento de voz terminado.'};
+  try{recognition.start()}catch(e){showToast('Não foi possível iniciar o microfone.');}
+}
+function speakLastAI(){
+  if(!('speechSynthesis' in window)){showToast('A leitura por voz não está disponível neste navegador.');return;}
+  const textToRead=lastAIReply||'Ainda não existe uma resposta para ouvir.';
+  window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(textToRead);
+  utterance.lang='pt-PT';utterance.rate=0.96;window.speechSynthesis.speak(utterance);
+}
+const aiInputEl=document.getElementById('aiInput');
+if(aiInputEl)aiInputEl.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendAIMessage();}});
+
+
+// Módulos de agenda, hábitos, finanças, Bíblia, formação, marketplace e documentos.
+function renderNewModules(){renderTasks();renderHabits();renderGoals();renderTransactions();renderSavings();renderDebts();renderPrayers();renderBibleNotes();renderBibleReadings();renderLearning();renderSellerInterests();renderDocuments();}
+function addTask(){const title=$('taskTitle').value.trim();if(!title)return showToast('Escreve o título da tarefa.');user.tasks.unshift({title,date:$('taskDate').value,kind:$('taskKind').value,details:$('taskDetails').value,done:false});persist();$('taskTitle').value='';$('taskDetails').value='';renderTasks();showToast('Adicionado à agenda.');}
+function renderTasks(){if(!$('taskList'))return;$('taskList').innerHTML=user.tasks.map((x,i)=>`<div class="item module-item"><div><b>${safe(x.title)}</b><p class="muted">${safe(x.kind)} · ${safe(x.date||'Sem data')}</p><p>${safe(x.details||'')}</p><span class="pill">${x.done?'Concluída':'Por fazer'}</span></div><button onclick="toggleTask(${i})">${x.done?'Reabrir':'Concluir'}</button></div>`).join('')||'<p class="muted">Ainda não tens tarefas.</p>';}
+function toggleTask(i){user.tasks[i].done=!user.tasks[i].done;persist();renderTasks();}
+function addHabit(){const name=$('habitName').value.trim();if(!name)return showToast('Escreve o hábito.');user.habits.push({name,days:0});persist();$('habitName').value='';renderHabits();}
+function renderHabits(){if(!$('habitList'))return;$('habitList').innerHTML=user.habits.map((x,i)=>`<div class="item module-item"><div><b>${safe(x.name)}</b><p class="muted">Registos de prática: ${x.days}</p></div><button onclick="habitDone(${i})">Pratiquei hoje</button></div>`).join('')||'<p class="muted">Adiciona o teu primeiro hábito.</p>';}
+function habitDone(i){user.habits[i].days++;persist();renderHabits();}
+function addGoal(){const name=$('goalName').value.trim();if(!name)return showToast('Escreve a tua meta.');user.goals.push({name,date:$('goalDate').value,done:false});persist();$('goalName').value='';renderGoals();}
+function renderGoals(){if(!$('goalList'))return;$('goalList').innerHTML=user.goals.map((x,i)=>`<div class="item module-item"><div><b>${safe(x.name)}</b><p class="muted">Prazo: ${safe(x.date||'A definir')} · ${x.done?'Concluída':'Em curso'}</p></div><button onclick="finishGoal(${i})">${x.done?'Reabrir':'Concluir'}</button></div>`).join('')||'<p class="muted">As tuas metas aparecerão aqui.</p>';}
+function finishGoal(i){user.goals[i].done=!user.goals[i].done;persist();renderGoals();}
+function addTransaction(){const amount=Number($('txAmount').value);if(!(amount>0))return showToast('Indica um valor maior que zero.');user.transactions.unshift({type:$('txType').value,category:$('txCategory').value,description:$('txDescription').value.trim(),amount,date:isoLocal(new Date())});persist();$('txAmount').value='';$('txDescription').value='';renderTransactions();calcTransactionReport();}
+function renderTransactions(){if(!$('transactionList'))return;$('transactionList').innerHTML=user.transactions.map(x=>`<div class="item"><b>${safe(x.type)} · Kz ${x.amount.toLocaleString('pt-AO')}</b><p>${safe(x.category)} · ${safe(x.description)} · ${safe(x.date)}</p></div>`).join('')||'<p class="muted">Ainda não existem movimentos.</p>';calcTransactionReport();}
+function calcTransactionReport(){if(!$('financeReport'))return;const income=user.transactions.filter(x=>x.type==='Receita').reduce((a,x)=>a+x.amount,0),expense=user.transactions.filter(x=>x.type==='Despesa').reduce((a,x)=>a+x.amount,0);$('financeReport').innerHTML=`<b>Receitas registadas: Kz ${income.toLocaleString('pt-AO')}</b><p>Despesas registadas: Kz ${expense.toLocaleString('pt-AO')}</p><p><b>Saldo dos movimentos: Kz ${(income-expense).toLocaleString('pt-AO')}</b></p><p class="muted">Este resumo considera apenas os movimentos registados nesta lista.</p>`;}
+function saveSaving(){const name=$('savingName').value.trim(),target=Number($('savingTarget').value),current=Number($('savingCurrent').value)||0;if(!name||target<=0||current<0)return showToast('Preenche o nome e um objectivo válido.');user.savings.unshift({name,target,current});persist();$('savingName').value='';$('savingTarget').value='';$('savingCurrent').value='';renderSavings();}
+function renderSavings(){if(!$('savingList'))return;$('savingList').innerHTML=user.savings.map(x=>`<div class="item"><b>${safe(x.name)}</b><p>Kz ${x.current.toLocaleString('pt-AO')} de Kz ${x.target.toLocaleString('pt-AO')}</p><div class="bar"><span style="width:${Math.min(100,x.current/x.target*100)}%"></span></div></div>`).join('')||'<p class="muted">Ainda não tens metas de poupança.</p>';}
+function saveDebt(){const name=$('debtName').value.trim(),amount=Number($('debtAmount').value),paid=Number($('debtPaid').value)||0;if(!name||amount<=0||paid<0||paid>amount)return showToast('Verifica os valores da dívida.');user.debts.unshift({name,amount,paid});persist();$('debtName').value='';$('debtAmount').value='';$('debtPaid').value='';renderDebts();}
+function renderDebts(){if(!$('debtList'))return;$('debtList').innerHTML=user.debts.map(x=>`<div class="item"><b>${safe(x.name)}</b><p>Em dívida: Kz ${(x.amount-x.paid).toLocaleString('pt-AO')} · Pago: Kz ${x.paid.toLocaleString('pt-AO')}</p></div>`).join('')||'<p class="muted">Não tens dívidas registadas.</p>';}
+function saveBibleReading(){const book=$('bibleBook').value,chapter=Number($('bibleChapter').value);if(chapter<1)return showToast('Indica um capítulo válido.');user.bibleReadings.unshift({book,chapter,date:isoLocal(new Date())});persist();renderBibleReadings();}
+function renderBibleReadings(){if(!$('bibleReadingList'))return;$('bibleReadingList').innerHTML=user.bibleReadings.map(x=>`<div class="item">Leitura: <b>${safe(x.book)} ${x.chapter}</b> · ${safe(x.date)}</div>`).join('')||'<p class="muted">As tuas leituras aparecerão aqui.</p>';}
+function savePrayer(){const text=$('prayerText').value.trim();if(!text)return showToast('Escreve a tua oração.');user.prayers.unshift({text,date:isoLocal(new Date())});persist();$('prayerText').value='';renderPrayers();}
+function renderPrayers(){if(!$('prayerList'))return;$('prayerList').innerHTML=user.prayers.map(x=>`<div class="item"><small>${safe(x.date)}</small><p>${safe(x.text)}</p></div>`).join('')||'<p class="muted">Ainda não guardaste orações.</p>';}
+function saveBibleNote(){const text=$('bibleNote').value.trim();if(!text)return showToast('Escreve a tua reflexão.');user.bibleNotes.unshift({text,date:isoLocal(new Date())});persist();$('bibleNote').value='';renderBibleNotes();}
+function renderBibleNotes(){if(!$('bibleNoteList'))return;$('bibleNoteList').innerHTML=user.bibleNotes.map(x=>`<div class="item"><small>${safe(x.date)}</small><p>${safe(x.text)}</p></div>`).join('')||'<p class="muted">As tuas reflexões aparecerão aqui.</p>';}
+function addLearning(name){if(!user.learning.includes(name))user.learning.push(name);persist();renderLearning();showToast('Adicionado ao teu plano de formação.');}
+function renderLearning(){if(!$('learningList'))return;$('learningList').innerHTML=user.learning.map(x=>`<div class="item">${safe(x)} <span class="pill">No meu plano</span></div>`).join('')||'<p class="muted">Escolhe uma área para começar o teu plano.</p>';}
+function playFinanceGame(choice){let msg=choice.includes('Gastar tudo')?'Sem orçamento, podes ficar sem dinheiro para necessidades importantes.':'Boa decisão de treino: planeia primeiro as necessidades, reserva uma parte e acompanha os valores.';$('gameResult').innerHTML='<b>'+safe(choice)+'</b><p>'+safe(msg)+'</p>';}
+function saveSellerInterest(){const name=$('sellerName').value.trim(),product=$('sellerProduct').value.trim();if(!name||!product)return showToast('Preenche a marca e o produto.');user.sellerInterests.unshift({name,product});persist();$('sellerName').value='';$('sellerProduct').value='';renderSellerInterests();showToast('Interesse registado neste dispositivo.');}
+function renderSellerInterests(){if(!$('sellerList'))return;$('sellerList').innerHTML=user.sellerInterests.map(x=>`<div class="item"><b>${safe(x.name)}</b><p>${safe(x.product)}</p></div>`).join('')||'<p class="muted">Ainda não há manifestações de interesse.</p>';}
+function addDocument(){const name=$('docName').value.trim();if(!name)return showToast('Escreve o nome do documento.');user.documents.unshift({name,category:$('docCategory').value,date:isoLocal(new Date())});persist();$('docName').value='';renderDocuments();}
+function renderDocuments(){if(!$('documentList'))return;$('documentList').innerHTML=user.documents.map(x=>`<div class="item"><b>${safe(x.name)}</b><p class="muted">${safe(x.category)} · ${safe(x.date)}</p></div>`).join('')||'<p class="muted">Ainda não adicionaste documentos.</p>';}
+
+
+if($('cycleLength'))$('cycleLength').addEventListener('input',()=>{$('cycleLength').dataset.touched='1'});
+if(localStorage.getItem(KEY)){ $('auth').classList.add('hidden');$('app').classList.remove('hidden');renderAll();renderAIChat();showAIMemories();if($('aiEndpoint'))$('aiEndpoint').value=user.aiEndpoint||''}
+</script>
+</body></html>
